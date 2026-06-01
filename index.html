@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KARGATU — Tu antojo a cualquier hora · Bilbao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #FF8A00;
+      --orange-bright: #FFA500;
+      --orange-glow: #FFB347;
+      --yellow: #FFD700;
+      --black: #0a0a0a;
+      --black2: #111111;
+      --black3: #1a1a1a;
+      --white: #ffffff;
+      --gray: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,138,0,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--orange);
+      letter-spacing: 4px;
+      text-shadow: 0 0 20px rgba(255,138,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-logo .bolt { color: var(--yellow); font-size: 1.6rem; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-badge {
+      background: var(--orange);
+      color: var(--black);
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      animation: pulse-badge 2s infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,138,0,0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(255,138,0,0); }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,138,0,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 50%, rgba(255,200,0,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 50%, rgba(255,138,0,0.08) 0%, transparent 60%);
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,138,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,138,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 75%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,138,0,0.12);
+      border: 1px solid rgba(255,138,0,0.3);
+      color: var(--orange-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      opacity: 0;
+    }
+
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 18vw, 16rem);
+      line-height: 0.9;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 40%, #FF6B00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 40px rgba(255,138,0,0.4));
+      opacity: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-bolt {
+      font-size: clamp(4rem, 10vw, 8rem);
+      display: block;
+      line-height: 1;
+      filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
+      animation: bolt-float 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes bolt-float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.05); }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1rem;
+      opacity: 0;
+    }
+
+    .hero-sub span { color: var(--orange); }
+
+    .hero-tagline {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-top: 2rem;
+      max-width: 700px;
+      line-height: 1.3;
+      opacity: 0;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(255,138,0,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: 2px solid rgba(255,138,0,0.4);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      background: rgba(255,138,0,0.08);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      animation: scroll-hint 2s ease-in-out infinite;
+    }
+
+    @keyframes scroll-hint {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+      50% { transform: translateX(-50%) translateY(8px); opacity: 0.8; }
+    }
+
+    /* ── STATS BAR ── */
+    #stats {
+      background: var(--orange);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      color: var(--black);
+    }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 7rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid rgba(255,138,0,0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title .highlight {
+      color: var(--orange);
+      text-shadow: 0 0 30px rgba(255,138,0,0.4);
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ── CÓMO FUNCIONA ── */
+    #como-funciona {
+      background: var(--black2);
+    }
+
+    .steps-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .step-card {
+      background: var(--black3);
+      border: 1px solid rgba(255,138,0,0.15);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,138,0,0.4);
+    }
+
+    .step-card:hover::before { transform: scaleX(1); }
+
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(255,138,0,0.12);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+
+    .step-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .step-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    .step-time {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,138,0,0.1);
+      border: 1px solid rgba(255,138,0,0.2);
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+    }
+
+    /* ── PRODUCTOS ── */
+    #productos {
+      background: var(--black);
+    }
+
+    .productos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .producto-card {
+      background: var(--black3);
+      border: 1px solid rgba(255,138,0,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .producto-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(255,138,0,0.4);
+      box-shadow: 0 20px 60px rgba(255,138,0,0.15);
+    }
+
+    .producto-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, rgba(255,138,0,0.08) 0%, rgba(255,138,0,0.02) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .producto-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(10,10,10,0.8) 100%);
+    }
+
+    .producto-body {
+      padding: 1.5rem;
+    }
+
+    .producto-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .producto-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .producto-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+    }
+
+    .producto-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .producto-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--orange);
+      letter-spacing: 1px;
+    }
+
+    .producto-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .producto-cta {
+      background: rgba(255,138,0,0.12);
+      border: 1px solid rgba(255,138,0,0.3);
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .producto-cta:hover {
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    /* ── ENERGIA SECTION ── */
+    #energia {
+      background: linear-gradient(180deg, var(--black) 0%, #110800 50%, var(--black) 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .energia-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,138,0,0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .energia-big-bolt {
+      font-size: clamp(8rem, 20vw, 18rem);
+      display: block;
+      line-height: 1;
+      filter: drop-shadow(0 0 60px rgba(255,215,0,0.6));
+      opacity: 0;
+    }
+
+    .energia-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: 4px;
+      opacity: 0;
+    }
+
+    .energia-title .orange { color: var(--orange); }
+
+    .energia-cards {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .energia-card {
+      background: rgba(255,138,0,0.06);
+      border: 1px solid rgba(255,138,0,0.2);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      min-width: 200px;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .energia-card-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .energia-card-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--orange);
+      display: block;
+      line-height: 1;
+    }
+
+    .energia-card-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.5rem;
+    }
+
+    /* ── BILBAO ── */
+    #bilbao {
+      background: var(--black2);
+    }
+
+    .bilbao-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .bilbao-map {
+      aspect-ratio: 1;
+      background: var(--black3);
+      border: 1px solid rgba(255,138,0,0.2);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+
+    .bilbao-map::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,138,0,0.04) 40px, rgba(255,138,0,0.04) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,138,0,0.04) 40px, rgba(255,138,0,0.04) 41px);
+    }
+
+    .bilbao-info { opacity: 0; transform: translateX(40px); }
+
+    .bilbao-address {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .bilbao-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem;
+      background: rgba(255,138,0,0.05);
+      border: 1px solid rgba(255,138,0,0.1);
+      border-radius: 10px;
+    }
+
+    .bilbao-row-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+    .bilbao-row-text { }
+    .bilbao-row-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .bilbao-row-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: var(--black);
+      text-align: center;
+      padding: 8rem 2rem;
+    }
+
+    .cta-final-bolt {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 20px rgba(255,215,0,0.8));
+      animation: bolt-float 3s ease-in-out infinite;
+    }
+
+    .cta-final-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      letter-spacing: 5px;
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+
+    .cta-final-title .orange {
+      background: linear-gradient(135deg, #FFD700, #FF8A00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta-final-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 3rem;
+      opacity: 0;
+    }
+
+    .cta-final-group { opacity: 0; }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      background: rgba(255,138,0,0.08);
+      border: 1px solid rgba(255,138,0,0.2);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-link:hover {
+      background: rgba(255,138,0,0.15);
+      border-color: rgba(255,138,0,0.5);
+      color: var(--orange);
+      transform: translateY(-3px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,138,0,0.1);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--orange);
+      letter-spacing: 4px;
+    }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-text span { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #stats { gap: 2rem; padding: 1.5rem; }
+      .bilbao-inner { grid-template-columns: 1fr; }
+      .bilbao-map { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span class="bolt">⚡</span> KARGATU</div>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#productos">Menú</a></li>
+      <li><a href="#bilbao">Ubicación</a></li>
+    </ul>
+    <div class="nav-badge">⚡ ABIERTO 24/7</div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Bilbao · Siempre abierto
+    </div>
+
+    <span class="hero-bolt">⚡</span>
+    <h1 class="hero-title">KARGATU</h1>
+
+    <p class="hero-sub">
+      Pizzas · Hamburguesas · Bebidas · <span>24 horas</span>
+    </p>
+
+    <p class="hero-tagline">
+      Tu antojo a cualquier hora.<br/>Sin esperas. Sin cierres.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#productos" class="btn-primary">⚡ Ver el menú</a>
+      <a href="#como-funciona" class="btn-outline">Cómo funciona</a>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <span style="font-size:1.2rem">↓</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="stat-item">
+      <span class="stat-number" data-target="24">0</span>
+      <span class="stat-label">Horas al día</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="365">0</span>
+      <span class="stat-label">Días al año</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="60">0</span>
+      <span class="stat-label">Segundos por pedido</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="0">0</span>
+      <span class="stat-label" style="white-space:nowrap">€ de propina obligatoria</span>
+    </div>
+  </div>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="section-inner">
+      <span class="section-tag">⚡ Simple como debe ser</span>
+      <h2 class="section-title">¿Cómo<br/><span class="highlight">funciona?</span></h2>
+      <p class="section-desc">Cuatro pasos. Sin app. Sin camareros. Sin esperas. Solo tú y tu hambre.</p>
+
+      <div class="steps-wrapper">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <span class="step-icon">🚶</span>
+          <h3 class="step-title">Llegas</h3>
+          <p class="step-desc">Entras cuando quieras — a las 3pm o a las 3am. Las puertas de KARGATU nunca se cierran en Bilbao.</p>
+          <span class="step-time">⚡ Siempre abierto</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <span class="step-icon">👆</span>
+          <h3 class="step-title">Eliges</h3>
+          <p class="step-desc">Pantalla táctil. Hamburguesas, pizzas, combos, bebidas. Ves lo que eliges, pides lo que quieres.</p>
+          <span class="step-time">⚡ 30 segundos</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <span class="step-icon">💳</span>
+          <h3 class="step-title">Pagas</h3>
+          <p class="step-desc">Tarjeta, móvil, efectivo. Sin sorpresas. El precio que ves es el que pagas.</p>
+          <span class="step-time">⚡ Al instante</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">04</span>
+          <span class="step-icon">🍕</span>
+          <h3 class="step-title">Comes</h3>
+          <p class="step-desc">Tu pedido sale listo en segundos. Siéntate, come, recarga energías. Así de sencillo.</p>
+          <span class="step-time">⚡ Menos de 60s</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="section-inner">
+      <div class="productos-header">
+        <div>
+          <span class="section-tag">⚡ Recarga tu energía</span>
+          <h2 class="section-title">El<br/><span class="highlight">Menú</span></h2>
+        </div>
+        <p class="section-desc" style="max-width:300px; font-size:0.95rem">Pizzas, hamburguesas, combos y bebidas. Caliente. Fresco. Siempre disponible.</p>
+      </div>
+
+      <div class="productos-grid">
+
+        <div class="producto-card">
+          <div class="producto-img">🍕</div>
+          <div class="producto-body">
+            <span class="producto-tag">Pizzas</span>
+            <h3 class="producto-name">Pizza Clásica</h3>
+            <p class="producto-desc">Masa crujiente, tomate casero, mozzarella. La que nunca falla.</p>
+            <div class="producto-footer">
+              <div class="producto-price">5.90 <span>€</span></div>
+              <button class="producto-cta">Ver más</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="producto-card">
+          <div class="producto-img">🍔</div>
+          <div class="producto-body">
+            <span class="producto-tag">Hamburguesas</span>
+            <h3 class="producto-name">Burger Kargatu</h3>
+            <p class="producto-desc">Carne 100%, queso fundido, salsa especial. La más pedida del local.</p>
+            <div class="producto-footer">
+              <div class="producto-price">6.50 <span>€</span></div>
+              <button class="producto-cta">Ver más</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="producto-card">
+          <div class="producto-img" style="font-size:4rem">🍕🍔</div>
+          <div class="producto-body">
+            <span class="producto-tag" style="color: var(--yellow)">⚡ Combos</span>
+            <h3 class="producto-name">Combo Carga Total</h3>
+            <p class="producto-desc">Pizza + Burger + Bebida. Para cuando el hambre es nivel máximo.</p>
+            <div class="producto-footer">
+              <div class="producto-price">11.90 <span>€</span></div>
+              <button class="producto-cta" style="background:rgba(255,215,0,0.12); border-color:rgba(255,215,0,0.3); color:var(--yellow)">⚡ Oferta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="producto-card">
+          <div class="producto-img">🥤</div>
+          <div class="producto-body">
+            <span class="producto-tag">Bebidas</span>
+            <h3 class="producto-name">Bebidas Frías</h3>
+            <p class="producto-desc">Refrescos, agua, zumos. Siempre fríos, siempre listos.</p>
+            <div class="producto-footer">
+              <div class="producto-price">1.50 <span>€</span></div>
+              <button class="producto-cta">Ver más</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ENERGÍA -->
+  <section id="energia">
+    <div class="energia-glow"></div>
+    <div class="section-inner" style="position:relative; z-index:1; text-align:center">
+
+      <span class="energia-big-bolt">⚡</span>
+
+      <h2 class="energia-title">
+        ¿Batería baja?<br/>
+        <span class="orange">Sube tu energía al 100%</span>
+      </h2>
+
+      <p class="section-desc" style="margin: 1.5rem auto; text-align:center">
+        KARGATU no es solo comida. Es recargar cuando más lo necesitas.
+      </p>
+
+      <div class="energia-cards">
+        <div class="energia-card">
+          <span class="energia-card-icon">🌙</span>
+          <span class="energia-card-value">24H</span>
+          <div class="energia-card-label">Sin horarios</div>
+        </div>
+        <div class="energia-card">
+          <span class="energia-card-icon">⚡</span>
+          <span class="energia-card-value">60"</span>
+          <div class="energia-card-label">Tu pedido listo</div>
+        </div>
+        <div class="energia-card">
+          <span class="energia-card-icon">🤖</span>
+          <span class="energia-card-value">100%</span>
+          <div class="energia-card-label">Automático</div>
+        </div>
+        <div class="energia-card">
+          <span class="energia-card-icon">📍</span>
+          <span class="energia-card-value">BIL</span>
+          <div class="energia-card-label">Bilbao</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BILBAO -->
+  <section id="bilbao">
+    <div class="section-inner">
+      <div class="bilbao-inner">
+
+        <div class="bilbao-map">
+          <span style="position:relative;z-index:1">📍</span>
+        </div>
+
+        <div class="bilbao-info">
+          <span class="section-tag">⚡ Encuéntranos</span>
+          <h2 class="section-title">Estamos en<br/><span class="highlight">Bilbao</span></h2>
+          <p class="section-desc">En el corazón de Bilbao, para que tengas comida de calidad a cualquier hora del día o de la noche.</p>
+
+          <div class="bilbao-address">
+            <div class="bilbao-row">
+              <span class="bilbao-row-icon">📍</span>
+              <div class="bilbao-row-text">
+                <div class="bilbao-row-label">Dirección</div>
+                <div class="bilbao-row-value">Bilbao, Vizcaya — Próxima apertura</div>
+              </div>
+            </div>
+            <div class="bilbao-row">
+              <span class="bilbao-row-icon">🕐</span>
+              <div class="bilbao-row-text">
+                <div class="bilbao-row-label">Horario</div>
+                <div class="bilbao-row-value">Abierto 24 horas · 365 días al año</div>
+              </div>
+            </div>
+            <div class="bilbao-row">
+              <span class="bilbao-row-icon">💳</span>
+              <div class="bilbao-row-text">
+                <div class="bilbao-row-label">Pago</div>
+                <div class="bilbao-row-value">Tarjeta · Efectivo · Pago móvil</div>
+              </div>
+            </div>
+            <div class="bilbao-row">
+              <span class="bilbao-row-icon">🅿️</span>
+              <div class="bilbao-row-text">
+                <div class="bilbao-row-label">Aparcamiento</div>
+                <div class="bilbao-row-value">Parking público cercano</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta-final">
+    <div class="section-inner">
+      <span class="cta-final-bolt">⚡</span>
+      <h2 class="cta-final-title">
+        ¿Tienes hambre<br/>
+        <span class="orange">ahora mismo?</span>
+      </h2>
+      <p class="cta-final-sub">
+        Pásate cuando quieras. Estamos aquí a las 2am, a las 6am, a las 3pm.<br/>
+        Siempre. Sin excepciones.
+      </p>
+      <div class="cta-final-group">
+        <a href="#como-funciona" class="btn-primary" style="font-size:1.1rem; padding:1.2rem 3rem">
+          ⚡ Cómo funciona
+        </a>
+        <div class="social-links">
+          <a href="#" class="social-link">📸 Instagram</a>
+          <a href="#" class="social-link">📘 Facebook</a>
+          <a href="#" class="social-link">💬 WhatsApp</a>
+          <a href="#" class="social-link">🗺️ Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">⚡ KARGATU</div>
+    <div class="footer-text">Bilbao · Abierto 24/7 · <span>Siempre listo</span></div>
+    <div class="footer-text">© 2025 KARGATU · Todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero animations
+    const tl = gsap.timeline({ delay: 0.3 });
+    tl.to('.hero-badge',    { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' })
+      .to('.hero-bolt',     { opacity: 1, duration: 0.4, ease: 'power2.out' }, '-=0.2')
+      .to('.hero-title',    { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, '-=0.2')
+      .to('.hero-sub',      { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4')
+      .to('.hero-tagline',  { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3')
+      .to('.hero-cta-group',{ opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3');
+
+    // Counter animation
+    function animateCounters() {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        if (target === 0) { el.textContent = '0'; return; }
+        let start = 0;
+        const duration = 1500;
+        const startTime = performance.now();
+        function update(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    ScrollTrigger.create({
+      trigger: '#stats',
+      start: 'top 80%',
+      once: true,
+      onEnter: animateCounters
+    });
+
+    // Step cards
+    gsap.utils.toArray('.step-card').forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1, y: 0, duration: 0.7,
+        ease: 'power3.out',
+        delay: i * 0.12,
+        scrollTrigger: { trigger: card, start: 'top 85%', once: true }
+      });
+    });
+
+    // Producto cards
+    gsap.utils.toArray('.producto-card').forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1, scale: 1, duration: 0.6,
+        ease: 'back.out(1.2)',
+        delay: i * 0.1,
+        scrollTrigger: { trigger: card, start: 'top 85%', once: true }
+      });
+    });
+
+    // Energía section
+    gsap.to('.energia-big-bolt', {
+      opacity: 1, scale: 1, duration: 0.8,
+      ease: 'elastic.out(1, 0.5)',
+      scrollTrigger: { trigger: '#energia', start: 'top 70%', once: true }
+    });
+
+    gsap.to('.energia-title', {
+      opacity: 1, y: 0, duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.energia-title', start: 'top 80%', once: true }
+    });
+
+    gsap.utils.toArray('.energia-card').forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1, y: 0, duration: 0.6,
+        ease: 'power3.out',
+        delay: i * 0.1,
+        scrollTrigger: { trigger: card, start: 'top 85%', once: true }
+      });
+    });
+
+    // Bilbao
+    gsap.to('.bilbao-map', {
+      opacity: 1, x: 0, duration: 0.8,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#bilbao', start: 'top 70%', once: true }
+    });
+
+    gsap.to('.bilbao-info', {
+      opacity: 1, x: 0, duration: 0.8,
+      delay: 0.2,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#bilbao', start: 'top 70%', once: true }
+    });
+
+    // CTA final
+    gsap.to('.cta-final-title', {
+      opacity: 1, y: 0, duration: 0.8,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: '#cta-final', start: 'top 75%', once: true }
+    });
+
+    gsap.to('.cta-final-sub', {
+      opacity: 1, y: 0, duration: 0.6,
+      delay: 0.2,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#cta-final', start: 'top 75%', once: true }
+    });
+
+    gsap.to('.cta-final-group', {
+      opacity: 1, y: 0, duration: 0.6,
+      delay: 0.4,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '#cta-final', start: 'top 75%', once: true }
+    });
+
+    // Navbar scroll effect
+    ScrollTrigger.create({
+      start: 'top -80',
+      onUpdate: (self) => {
+        const nav = document.querySelector('nav');
+        if (self.progress > 0) {
+          nav.style.borderBottomColor = 'rgba(255,138,0,0.3)';
+        } else {
+          nav.style.borderBottomColor = 'rgba(255,138,0,0.15)';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
